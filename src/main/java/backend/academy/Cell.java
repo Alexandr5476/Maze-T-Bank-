@@ -1,5 +1,10 @@
 package backend.academy;
 
-public record Cell(int row, int col, Type type) {
-    public enum Type { WALL, PASSAGE }
-}
+/**
+ * Возможные типы клеток: <ol>
+ *     <li>WALL &mdash; стена</li>
+ *     <li>PASSAGE &mdash; проход</li>
+ * </ol>
+ */
+public enum Cell { WALL, PASSAGE }
+

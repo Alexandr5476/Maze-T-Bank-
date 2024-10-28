@@ -3,69 +3,72 @@ package backend.academy;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import lombok.experimental.UtilityClass;
 
+@UtilityClass
+public final class Solver {
 
-public class Solver {
-
-    static private ArrayList<Coordinate> getAdjacent (Maze maze, Coordinate cur) {
+    /**
+     * <p>Ищет клетки смежные с заданной клеткой, которые не является стеной. То есть такие клетки, в которые можно
+     * передвинуться из текущей клетки.</p>
+     * @param maze готовый лабиринт
+     * @param current координаты заданной клетки
+     * @return массив смежных свободных клеток
+     */
+    private static ArrayList<Coordinate> getAdjacent(Maze maze, Coordinate current) {
         ArrayList<Coordinate> result = new ArrayList<>();
-        if (cur.row() + 1 < maze.height() && maze.getType(cur.shiftRow(1)) == Cell.Type.PASSAGE) {
-            result.add(cur.shiftRow(1));
+        if (current.row() + 1 < maze.height() && maze.getType(current.shiftRow(1)) == Cell.PASSAGE) {
+            result.add(current.shiftRow(1));
         }
-        if (cur.row() - 1 > 0 && maze.getType(cur.shiftRow(-1)) == Cell.Type.PASSAGE) {
-            result.add(cur.shiftRow(-1));
+        if (current.row() - 1 > 0 && maze.getType(current.shiftRow(-1)) == Cell.PASSAGE) {
+            result.add(current.shiftRow(-1));
         }
-        if (cur.col() + 1 < maze.width() && maze.getType(cur.shiftCol(1)) == Cell.Type.PASSAGE) {
-            result.add(cur.shiftCol(1));
+        if (current.col() + 1 < maze.width() && maze.getType(current.shiftCol(1)) == Cell.PASSAGE) {
+            result.add(current.shiftCol(1));
         }
-        if (cur.col() - 1 > 0 && maze.getType(cur.shiftCol(-1)) == Cell.Type.PASSAGE) {
-            result.add(cur.shiftCol(-1));
+        if (current.col() - 1 > 0 && maze.getType(current.shiftCol(-1)) == Cell.PASSAGE) {
+            result.add(current.shiftCol(-1));
         }
-        //System.out.println("cur = " + cur);
-        //System.out.println("res = " + result);
-        //new Renderer().render(maze);
         return result;
     }
 
-    static public List<Coordinate> solve(Maze maze, Coordinate start, Coordinate end) {
+    /**
+     * <p>Ищет путь в лабиринте между двумя заданными точками, используя Алгоритм поиска в ширину.</p>
+     * @param maze готовый лабиринт
+     * @param start координаты начальной точки пути
+     * @param end координаты конечной точки пути
+     * @return массив координат точек пути
+     */
+    public static List<Coordinate> solve(Maze maze, Coordinate start, Coordinate end) {
         ArrayDeque<Coordinate> que = new ArrayDeque<>();
         que.addLast(start);
-        Map<Coordinate, Coordinate> path = new HashMap<>();
-        Map<Coordinate, Boolean> visited = new HashMap<>();
 
-        for (int i = 1; i < maze.height(); ++i) {
-            for (int j = 1; j < maze.width(); ++j) {
-                visited.put(new Coordinate(i, j), false);
-            }
-        }
-        visited.put(start, true);
+        // В path: ключ --- некоторая точка, значение --- из какой точки мы пришли в неё
+        Map<Coordinate, Coordinate> path = new HashMap<>();
+
+        Set<Coordinate> visited = new HashSet<>();
+        visited.add(start);
 
         while (!que.isEmpty()) {
-            Coordinate cur = que.removeFirst();
-
-            //System.out.println("cur = " + cur);
-            for (Coordinate i: getAdjacent(maze, cur)) {
-                if (maze.getType(i) == Cell.Type.WALL) {
-                    throw new AssertionError(i);
-                }
-                //System.out.println(getAdjacent(maze, cur));
-                if (!visited.get(i)) {
-                    que.addLast(i);
-                    visited.put(i, true);
-                    path.put(i, cur);
+            Coordinate current = que.removeFirst();
+            for (Coordinate c: getAdjacent(maze, current)) {
+                if (visited.add(c)) {
+                    que.addLast(c);
+                    path.put(c, current);
                 }
             }
-
         }
+        // Записываем путь в массив координат
         List<Coordinate> result = new ArrayList<>();
         result.add(end);
-        //System.out.println(path);
-        while (end != start) {
-            //System.out.println(end);
-            end = path.get(end);
-            result.add(end);
+        var endForMaven = end;
+        while (endForMaven != start) {
+            endForMaven = path.get(endForMaven);
+            result.add(endForMaven);
         }
         return result;
     }

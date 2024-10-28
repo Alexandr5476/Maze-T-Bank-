@@ -6,7 +6,7 @@ import java.nio.charset.Charset;
 import java.util.Scanner;
 import java.util.StringJoiner;
 
-public class UserInterface {
+public final class UserInterface {
     private final PrintStream out;
     private final Scanner in;
 
@@ -15,7 +15,13 @@ public class UserInterface {
         this.out = out;
     }
 
-    /* Ввод положительного целого числа */
+    /**
+     * <p>Ввод положительного целого числа.
+     * Метод будет запрашивать число до тех пор, пока оно не будет введено корректно.</p>
+     * @param max максимальное значение, которое разрешено вводить
+     * @param errorMessage ошибка, которая выведется в случае некорректного ввода
+     * @return введённое число
+     */
     private int choice(int max, String errorMessage) {
         int result = -1;
         while (true) {
@@ -32,30 +38,61 @@ public class UserInterface {
         }
     }
 
-    public void start () {
-        out.println("Введите размер лабиринта (высоту, ширину):");
-        int height = choice(10000, "Ошибка: зачем такое большое число...");
-        int width = choice(10000, "Ошибка: зачем такое большое число...");
+    /**
+     * <p>Ввод координаты проходной точки лабиринта. Метод будет запрашивать числа до тех пор, пока не будут
+     * введены корректные значения. Ввод координаты точки, являющейся стенкой, не засчитывается как корректный.</p>
+     * @param maze лабиринт, в котором выбирается точка
+     * @return координаты введённой точки
+     */
+    private Coordinate pointInput(Maze maze) {
+        int row;
+        int col;
+        while (true) {
+            row = choice(maze.height() - 1, "Ошибка: введите номер строки, которая есть в лабиринте!");
+            col = choice(maze.width() - 1, "Ошибка: введите номер столбца, который есть в лабиринте!");
+            if (maze.getType(row, col) == Cell.WALL) {
+                out.println("Ошибка: введите точку, которая не является стенкой!");
+            } else {
+                break;
+            }
+        }
+        return new Coordinate(row, col);
+    }
 
+    /**
+     * <p>Запрашивает размеры лабиринта, алгоритм для генерации. Выводит лабиринт. Запрашивает начальную и конечную
+     * точки для поиска пути в лабиринте. Выводит лабиринт с нарисованным путём между заданными точками.</p>
+     */
+    public void start() {
+        // Ввод размера лабиринта
+        out.println("Введите размер лабиринта (высоту, ширину):");
+        int height = choice(Values.MAX_MAZE_SIZE_INPUT, "Ошибка: зачем такое большое число...");
+        int width = choice(Values.MAX_MAZE_SIZE_INPUT, "Ошибка: так получится очень большой лабиринт...");
+
+        // Выбор алгоритма генерации
         out.println(new StringJoiner(System.lineSeparator())
             .add("Выберете:")
-            .add("1. Сгенерировать лабиринт с помощью алгоритма Прима.")
-            .add("2. Сгенерировать лабиринт с помощью алгоритма Краскала."));
+            .add(Values.FOR_PRIM_CHOICE + ". Сгенерировать лабиринт с помощью алгоритма Прима.")
+            .add(Values.FOR_KRUSKAL_CHOICE + ". Сгенерировать лабиринт с помощью алгоритма Краскала."));
         Maze maze;
-        switch (choice(3, "Ошибка: введите число 1 или 2!")) {
-            case 1 -> maze = PrimGenerator.generate(height, width);
-            case 2 -> maze = KruskalGenerator.generate(height, width);
+        switch (choice(Values.MAX_FOR_ALGORITHM_CHOICE, "Ошибка: введите число 8 16"
+            + Values.FOR_PRIM_CHOICE + " или " + Values.FOR_KRUSKAL_CHOICE + "!")) {
+            case Values.FOR_PRIM_CHOICE -> maze = PrimGenerator.generate(height, width);
+            case Values.FOR_KRUSKAL_CHOICE -> maze = KruskalGenerator.generate(height, width);
             default -> throw new AssertionError();
         }
+
+        // Вывод лабиринта
         out.println(Renderer.getString(maze));
-        System.out.println("Введите начальную точку (номер строки, номер столбца):");
-        Coordinate start = new Coordinate(
-            choice(maze.height() - 1, "Ошибка: введите номер строки, которая есть в лабиринте!"),
-            choice(maze.width() - 1, "Ошибка: введите номер столбца, который есть в лабиринте!"));
-        System.out.println("Введите конечную точку:");
-        Coordinate end = new Coordinate(
-            choice(maze.height() - 1, "Ошибка: введите номер строки, которая есть в лабиринте!"),
-            choice(maze.width() - 1, "Ошибка: введите номер столбца, который есть в лабиринте!"));
+
+        // Ввод начальной точки пути
+        out.println("Введите начальную точку (номер строки, номер столбца):");
+        Coordinate start = pointInput(maze);
+        // Ввод конечной точки пути
+        out.println("Введите конечную точку (номер строки, номер столбца):");
+        Coordinate end = pointInput(maze);
+
+        // Вывод лабиринта с нарисованным путём
         out.println(Renderer.getString(maze, Solver.solve(maze, start, end)));
     }
 }
