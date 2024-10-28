@@ -9,10 +9,19 @@ public final class Maze {
     @Getter private final int width;
     private final Cell[][] grid;
 
-    Maze(int height, int width) {
-        this.height = height;
-        this.width = width;
+    Maze(int userHeight, int userWidth) {
+        height = userHeight + ((userHeight - 1) % 2) + 2;
+        width = userWidth + ((userWidth - 1) % 2) + 2;
         grid = new Cell[height][width];
+        for (int i = 0; i < height; ++i) {
+            for (int j = 0; j < width; ++j) {
+                if (i % 2 == 0 || j % 2 == 0) {
+                    grid[i][j] = new Cell(i, j, Cell.Type.WALL);
+                } else {
+                    grid[i][j] = new Cell(i, j, Cell.Type.PASSAGE);
+                }
+            }
+        }
     }
 
     Cell.Type getType(int row, int col) {
@@ -23,12 +32,12 @@ public final class Maze {
         return getType(coordinate.row(), coordinate.col());
     }
 
-    void setType(int row, int col, Cell.Type type) {
-        grid[row][col] = new Cell(row, col, type);
+    void setPassage(int row, int col) {
+        grid[row][col] = new Cell(row, col, Cell.Type.PASSAGE);
     }
 
-    void setType(Coordinate coordinate, Cell.Type type) {
-        setType(coordinate.row(), coordinate.col(), type);
+    void setPassage(Coordinate coordinate) {
+        setPassage(coordinate.row(), coordinate.col());
     }
 
     public ArrayList<Coordinate> getNeighbours(Coordinate cur) {
@@ -57,7 +66,7 @@ public final class Maze {
             if (getType(n) != Cell.Type.WALL) {
                 throw new AssertionError();
             }
-            setType(n, Cell.Type.PASSAGE);
+            setPassage(n);
         } else if (i.row() == j.row()) {
             if (Math.abs(i.col() - j.col()) != 2) {
                 throw new AssertionError();
@@ -66,7 +75,7 @@ public final class Maze {
             if (getType(n) != Cell.Type.WALL) {
                 throw new AssertionError();
             }
-            setType(n, Cell.Type.PASSAGE);
+            setPassage(n);
         } else {
             throw new AssertionError();
         }

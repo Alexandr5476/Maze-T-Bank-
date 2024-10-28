@@ -9,11 +9,7 @@ public class KruskalGenerator {
     private static final SecureRandom RANDOM = new SecureRandom();
 
     static public Maze generate (int height, int width) {
-        Maze maze = BaseGenerator.generate(height, width);
-
-        //new Renderer(maze);
-        height += ((height - 1) % 2);
-        width += ((width - 1) % 2);
+        Maze maze = new Maze (height, width);
 
         var edges = maze.getEdges();
 
@@ -36,8 +32,8 @@ public class KruskalGenerator {
         DisjointSet dsu = new DisjointSet(); // для слияния деревьев
 
         // добавляем каждую клеточку в dsu
-        for (int i = 1; i < height; i += 2) {
-            for (int j = 1; j < width; j += 2) {
+        for (int i = 1; i < maze.height(); i += 2) {
+            for (int j = 1; j < maze.width(); j += 2) {
                 dsu.makeTree(new Coordinate(i, j));
             }
         }
@@ -60,6 +56,5 @@ public class KruskalGenerator {
         }
 
         return maze;
-
     }
 }

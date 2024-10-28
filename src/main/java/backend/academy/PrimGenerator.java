@@ -11,36 +11,38 @@ public class PrimGenerator {
     private static final SecureRandom RANDOM = new SecureRandom();
 
     static public Maze generate(int height, int width) {
-        Maze maze = BaseGenerator.generate(height, width);
+        Maze maze = new Maze(height, width);
 
-        Coordinate current = new Coordinate(5, 3);
+        Coordinate start = new Coordinate(RANDOM.nextInt(height / 2) * 2 + 1,
+                                           RANDOM.nextInt(height / 2) * 2 + 1);
 
         Set<Coordinate> visited = new HashSet<>();
-        visited.add(current);
+        visited.add(start);
 
-        List<Coordinate> border = maze.getNeighbours(current);
+        List<Coordinate> border = maze.getNeighbours(start);
 
-        Coordinate cur;
-
+        Coordinate current;
         while (!border.isEmpty()) {
-            cur = border.get(RANDOM.nextInt(border.size()));
+            current = border.get(RANDOM.nextInt(border.size()));
 
-            ArrayList<Coordinate> forChoice = new ArrayList<>();
-            for (var i: maze.getNeighbours(cur)) {
-                if (visited.contains(i)) {
-                    forChoice.add(i);
+            ArrayList<Coordinate> forChoice = new ArrayList<>(); // Для выбора с какой из внутренних вершин соединить
+            for (Coordinate c: maze.getNeighbours(current)) {
+                if (visited.contains(c)) {
+                    forChoice.add(c);
                 }
             }
 
-            Coordinate next = forChoice.get(RANDOM.nextInt(forChoice.size()));
-            maze.makePassage(next, cur);
+            Coordinate internalVertex = forChoice.get(RANDOM.nextInt(forChoice.size()));
+            maze.makePassage(internalVertex, current);
 
-            border.remove(cur);
-            visited.add(cur);
+            border.remove(current);
+            if (!visited.add(current)) {
+                throw new AssertionError(current);
+            }
 
-            for (var i: maze.getNeighbours(cur)) {
-                if (!border.contains(i) && !visited.contains(i)) {
-                    border.add(i);
+            for (Coordinate c: maze.getNeighbours(current)) {
+                if (!border.contains(c) && !visited.contains(c)) {
+                    border.add(c);
                 }
             }
         }

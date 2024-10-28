@@ -5,7 +5,11 @@ import java.util.StringJoiner;
 
 public class Renderer {
 
-    public String num (String plane, Maze maze) {
+    static public String getString(Maze maze) {
+        return getString(maze, List.of());
+    }
+
+    private static String colNumbering (String plane, Maze maze) {
         StringJoiner strNumUpper = new StringJoiner("");
         StringJoiner strMarkerUpper = new StringJoiner("  ");
         StringJoiner strNumLower = new StringJoiner("");
@@ -30,20 +34,19 @@ public class Renderer {
             .add(plane)
             .add(strMarkerLower.toString())
             .add(strNumLower.toString());
-        System.out.println(newPlane);
-        return newPlane.toString();
 
+        return newPlane.toString();
     }
 
-    public String render(Maze maze, List<Coordinate> path) {
+    static public String getString(Maze maze, List<Coordinate> path) {
         StringJoiner str = new StringJoiner("");
         StringJoiner col = new StringJoiner(System.lineSeparator());
-        str.add("     ");
+        str.add("     \u202F");
 
         str = new StringJoiner("");
         for (int i = 0; i < maze.height(); ++ i) {
             if (i != 0 && i != maze.height() - 1) {
-                str.add(String.format("%3d ➜", i));
+                str.add(String.format("%3d\u2009\u2009⯇", i));
             } else {
                 str.add("     ");
             }
@@ -62,14 +65,6 @@ public class Renderer {
             str = new StringJoiner("");
         }
 
-        num(col.toString(), maze);
-        return col.toString();
-    }
-
-
-    public String render(Maze maze) {
-        return render(maze, List.of());
-
-
+        return colNumbering(col.toString(), maze);
     }
 }
