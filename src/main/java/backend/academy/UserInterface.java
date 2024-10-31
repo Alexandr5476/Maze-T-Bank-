@@ -3,6 +3,7 @@ package backend.academy;
 import java.io.InputStream;
 import java.io.PrintStream;
 import java.nio.charset.Charset;
+import java.util.List;
 import java.util.Scanner;
 import java.util.StringJoiner;
 
@@ -75,8 +76,8 @@ public final class UserInterface {
             .add(Values.FOR_PRIM_CHOICE + ". Сгенерировать лабиринт с помощью алгоритма Прима.")
             .add(Values.FOR_KRUSKAL_CHOICE + ". Сгенерировать лабиринт с помощью алгоритма Краскала."));
         Maze maze;
-        switch (choice(Values.MAX_FOR_ALGORITHM_CHOICE, "Ошибка: введите число 8 16"
-            + Values.FOR_PRIM_CHOICE + " или " + Values.FOR_KRUSKAL_CHOICE + "!")) {
+        switch (choice(Values.MAX_FOR_MAZE_ALGORITHM_CHOICE, "Ошибка: введите число "
+            + Values.FOR_PRIM_CHOICE + Values.ILI_FOR_MAVEN + Values.FOR_KRUSKAL_CHOICE + "!")) {
             case Values.FOR_PRIM_CHOICE -> maze = PrimGenerator.generate(height, width);
             case Values.FOR_KRUSKAL_CHOICE -> maze = KruskalGenerator.generate(height, width);
             default -> throw new AssertionError();
@@ -92,7 +93,19 @@ public final class UserInterface {
         out.println("Введите конечную точку (номер строки, номер столбца):");
         Coordinate end = pointInput(maze);
 
+        // Выбор алгоритма генерации
+        out.println(new StringJoiner(System.lineSeparator())
+            .add("Выберете: ")
+            .add(Values.FOR_PRIM_CHOICE + ". Сгенерировать решение с помощью алгоритма поиска в ширину.")
+            .add(Values.FOR_KRUSKAL_CHOICE + ". Сгенерировать лабиринт с помощью итерационного поиска пути в графе."));
+        List<Coordinate> path;
+        switch (choice(Values.MAX_FOR_PATH_ALGORITHM_CHOICE, "Ошибка: введите число!"
+            + Values.FOR_BFS_CHOICE + Values.ILI_FOR_MAVEN + Values.FOR_ITERATION_CHOICE + "!")) {
+            case Values.FOR_BFS_CHOICE -> path = BfsSolver.solve(maze, start, end);
+            case Values.FOR_KRUSKAL_CHOICE -> path = IterationSolver.solve(maze, start, end);
+            default -> throw new AssertionError();
+        }
         // Вывод лабиринта с нарисованным путём
-        out.println(Renderer.getString(maze, Solver.solve(maze, start, end)));
+        out.println(Renderer.getString(maze, path));
     }
 }

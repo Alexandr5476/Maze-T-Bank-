@@ -109,7 +109,6 @@ public final class Maze {
         } else {
             throw new IllegalArgumentException("Can not make passage between " + i + " and " + j);
         }
-        //System.out.println("to make passage = " + toMakePassage);
         if (getType(toMakePassage) != Cell.WALL) {
             throw new IllegalArgumentException(toMakePassage + " is already passage");
         }
@@ -134,6 +133,31 @@ public final class Maze {
                     result.add(Pair.of(new Coordinate(i, j), new Coordinate(i + DISTANCE_BETWEEN_NODES, j)));
                 }
             }
+        }
+        return result;
+    }
+
+
+    /**
+     * <p>Ищет клетки смежные с заданной клеткой, которые не является стеной. То есть такие клетки, в которые можно
+     * передвинуться из текущей клетки.</p>
+     * @param maze готовый лабиринт
+     * @param current координаты заданной клетки
+     * @return массив смежных свободных клеток
+     */
+    public ArrayList<Coordinate> getAdjacentCells(Coordinate current) {
+        ArrayList<Coordinate> result = new ArrayList<>();
+        if (current.row() + 1 < height() && getType(current.shiftRow(1)) == Cell.PASSAGE) {
+            result.add(current.shiftRow(1));
+        }
+        if (current.row() - 1 > 0 && getType(current.shiftRow(-1)) == Cell.PASSAGE) {
+            result.add(current.shiftRow(-1));
+        }
+        if (current.col() + 1 < width() && getType(current.shiftCol(1)) == Cell.PASSAGE) {
+            result.add(current.shiftCol(1));
+        }
+        if (current.col() - 1 > 0 && getType(current.shiftCol(-1)) == Cell.PASSAGE) {
+            result.add(current.shiftCol(-1));
         }
         return result;
     }

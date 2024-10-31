@@ -26,5 +26,12 @@ public class Values {
     public static final int MAX_MAZE_SIZE_INPUT = 10000;
     public static final int FOR_PRIM_CHOICE = 1;
     public static final int FOR_KRUSKAL_CHOICE = 2;
-    public static final int MAX_FOR_ALGORITHM_CHOICE = 3;
+    public static final int MAX_FOR_MAZE_ALGORITHM_CHOICE = 3;
+
+    public static final int FOR_BFS_CHOICE = 1;
+    public static final int FOR_ITERATION_CHOICE = 2;
+    public static final int MAX_FOR_PATH_ALGORITHM_CHOICE = 3;
+
+    public static final String ILI_FOR_MAVEN = " или ";
+
 }
