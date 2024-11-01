@@ -21,7 +21,7 @@ public final class Maze {
      * @param userHeight высота пользовательская (то есть без учёта крайних стенок и чётности)
      * @param userWidth ширина пользовательская (то есть без учёта крайних стенок и чётности)
      */
-    Maze(int userHeight, int userWidth) {
+    public Maze(int userHeight, int userWidth) {
         height = userHeight + ((userHeight - 1) % 2) + NUMBER_OF_WALLS_AT_THE_EDGES;
         width = userWidth + ((userWidth - 1) % 2) + NUMBER_OF_WALLS_AT_THE_EDGES;
         grid = new Cell[height][width];
@@ -43,11 +43,11 @@ public final class Maze {
      * @param col номер столбца
      * @return тип клетки (из {@link Cell})
      */
-    Cell getType(int row, int col) {
+    public Cell getType(int row, int col) {
         return grid[row][col];
     }
 
-    Cell getType(Coordinate coordinate) {
+    public Cell getType(Coordinate coordinate) {
         return getType(coordinate.row(), coordinate.col());
     }
 
@@ -56,11 +56,11 @@ public final class Maze {
      * @param row номер строки
      * @param col номер столбца
      */
-    void setPassage(int row, int col) {
+    public void setPassage(int row, int col) {
         grid[row][col] = Cell.PASSAGE;
     }
 
-    void setPassage(Coordinate coordinate) {
+    public  void setPassage(Coordinate coordinate) {
         setPassage(coordinate.row(), coordinate.col());
     }
 
@@ -118,7 +118,7 @@ public final class Maze {
     /**
      * <p>Если считать, что в сетке, которая создаётся при инициализации лабиринта (в {@link Maze}), пустые клетки это
      * вершины графа, и их можно соединять рёбрами между собой, создавая проходы от одной клетке к другой, то этот
-     * метод позваляет получить список всех возможных рёбер в сетке. Ребро задаётся как пара координат &ndash; концов
+     * метод позволяет получить список всех возможных рёбер в сетке. Ребро задаётся как пара координат &ndash; концов
      * ребра.</p>
      * @return массив рёбер
      */
@@ -141,7 +141,6 @@ public final class Maze {
     /**
      * <p>Ищет клетки смежные с заданной клеткой, которые не является стеной. То есть такие клетки, в которые можно
      * передвинуться из текущей клетки.</p>
-     * @param maze готовый лабиринт
      * @param current координаты заданной клетки
      * @return массив смежных свободных клеток
      */

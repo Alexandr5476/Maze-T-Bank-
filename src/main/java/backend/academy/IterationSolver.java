@@ -33,7 +33,8 @@ public class IterationSolver {
             HashSet<Coordinate> toAdd = new HashSet<>();
             for (Coordinate c: forMaven) {
                 toAdd.addAll(maze.getAdjacentCells(c));
-            }          result.add(toAdd);
+            }
+            result.add(toAdd);
         }
         return result;
     }
@@ -45,21 +46,21 @@ public class IterationSolver {
      * @param maze готовый лабиринт
      * @param start координаты начальной точки пути
      * @param end координаты конечной точки пути
-     * @return массив координат точек пути
+     * @return массив координат точек пути, в порядке от end (нулевой элемент) до start (последний элемент)
      */
     public static List<Coordinate> solve(Maze maze, Coordinate start, Coordinate end) {
         ArrayList<Coordinate> result = new ArrayList<>();
 
-        var endIterations = getIterationSets(maze, end, start);
-        int currentEndIteration = endIterations.size() - 1;
+        var startIterations = getIterationSets(maze, start, end);
+        int currentstartIteration = startIterations.size() - 1;
 
-        for (var set: getIterationSets(maze, start, end)) {
-            var a = endIterations.get(currentEndIteration);
+        for (var set: getIterationSets(maze, end, start)) {
+            var a = startIterations.get(currentstartIteration);
             a.retainAll(set); // Пересечение множеств
             if (a.size() != 1) {
                 throw new AssertionError(a.size());
             }
-            --currentEndIteration;
+            --currentstartIteration;
             result.addAll(a);
         }
         return result;

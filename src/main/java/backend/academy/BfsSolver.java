@@ -17,7 +17,7 @@ public final class BfsSolver {
      * @param maze готовый лабиринт
      * @param start координаты начальной точки пути
      * @param end координаты конечной точки пути
-     * @return массив координат точек пути
+     * @return массив координат точек пути, в порядке от end (нулевой элемент) до start (последний элемент)
      */
     public static List<Coordinate> solve(Maze maze, Coordinate start, Coordinate end) {
         if (start.equals(end)) {
