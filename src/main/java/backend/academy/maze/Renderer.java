@@ -1,18 +1,19 @@
-package backend.academy;
+package backend.academy.maze;
 
+import backend.academy.Values;
 import java.util.List;
 import java.util.StringJoiner;
 import lombok.experimental.UtilityClass;
 
 @UtilityClass
 public final class Renderer {
-
     /**
      * <p>Переводит лабиринт в строковое представление для вывода.</p>
      * <p>В IntelliJ IDEA эта строка правильно отображается в выводе в
      * виде лабиринта при настройках:<br>
      * Settings &rarr; Color Scheme &rarr; Console Font<br>
      * &emsp;Font: "JetBrains Mono",<br>&emsp;Size: "13.0",<br>&emsp;Line height: "0.9"</p>
+     *
      * @param maze лабиринт, который нужно нарисовать
      * @return строку, представляющую лабиринт
      */
@@ -20,12 +21,14 @@ public final class Renderer {
         return getString(maze, List.of());
     }
 
+
     /**
      * <p>Переводит лабиринт в строковое представление для вывода с отображением пути в лабиринте.</p>
      * <p>В IntelliJ IDEA эта строка правильно отображается в выводе в
      * виде лабиринта при настройках:<br>
      * Settings &rarr; Color Scheme &rarr; Console Font<br>
      * &emsp;Font: "JetBrains Mono",<br>&emsp;Size: "13.0",<br>&emsp;Line height: "0.9"</p>
+     *
      * @param maze лабиринт, который нужно нарисовать
      * @param path массив координат точек, по которым проходит путь
      * @return строку, представляющую лабиринт с путём в нём
@@ -59,9 +62,11 @@ public final class Renderer {
         return colNumbering(plane.toString(), maze);
     }
 
+
     /**
      * <p>Для нумерации столбцов в методе getString. Нумерует нечётные столбцы сверху, чётные &ndash; снизу
      * (иначе числа будут сливаться).</p>
+     *
      * @param plane строковое представление лабиринта без нумерации столбцов
      * @param maze лабиринт
      * @return строку, представляющую лабиринт, но с пронумерованными столбами

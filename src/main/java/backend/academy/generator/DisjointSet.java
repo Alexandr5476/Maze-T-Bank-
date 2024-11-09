@@ -1,17 +1,19 @@
-package backend.academy;
+package backend.academy.generator;
 
+import backend.academy.maze.Coordinate;
 import java.util.HashMap;
 import java.util.Map;
 
-public final class DisjointSet {
+
+final class DisjointSet {
     /* В parent: ключ --- некоторая вершина, значение --- её предок (это не обязательно родитель,
      * для более быстрого поиска корня дерева, в котором содержится эта вершина).
      * Родителем корня считаем его самого.
      */
-    final private Map<Coordinate, Coordinate> parent = new HashMap<>();
+    private final Map<Coordinate, Coordinate> parent = new HashMap<>();
 
     // В rank: ключ --- некоторая вершина, значение --- высота её поддерева.
-    final private Map<Coordinate, Integer> rank = new HashMap<>();
+    private final Map<Coordinate, Integer> rank = new HashMap<>();
 
     /**
      * <p>Создаёт дерево с одним узлом</p>
@@ -22,8 +24,10 @@ public final class DisjointSet {
         rank.put(coordinate, 0);
     }
 
+
     /**
      * <p>Рекурсивно ищет корень дерева, содержащего заданную вершину.</p>
+     *
      * @param coordinate вершина, для которой нужно найти корень её дерева
      * @return корень дерева
      */
@@ -36,9 +40,11 @@ public final class DisjointSet {
         return rootFind(c);
     }
 
+
     /**
      * <p>Слияние двух деревьев в одно. Заданы вершины из этих деревьев. Сначала выполняется поиск корней этих деревьев.
      * Потом деревья объединяются, если вершины были из разных деревьев.</p>
+     *
      * @param a одна вершина
      * @param b другая вершина
      * @return true, если вершины были из разных деревьев и их получилось объединить,

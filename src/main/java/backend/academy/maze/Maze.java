@@ -1,8 +1,9 @@
-package backend.academy;
+package backend.academy.maze;
 
 import it.unimi.dsi.fastutil.Pair;
 import java.util.ArrayList;
 import lombok.Getter;
+import static backend.academy.Values.BEGINNING_OF_ERROR_MESSAGE;
 import static backend.academy.Values.DISTANCE_BETWEEN_NODES;
 import static backend.academy.Values.NUMBER_OF_WALLS_AT_THE_EDGES;
 
@@ -36,6 +37,7 @@ public final class Maze {
         }
     }
 
+
     /**
      * <p>Позволяет узнать тип клетки лабиринта, находящейся на определённых строке и столбце.</p>
      *
@@ -51,8 +53,10 @@ public final class Maze {
         return getType(coordinate.row(), coordinate.col());
     }
 
+
     /**
      * <p>Устанавливает тип клетки лабиринта на определённых строке и столбце в PASSAGE (из {@link Cell})</p>
+     *
      * @param row номер строки
      * @param col номер столбца
      */
@@ -64,9 +68,11 @@ public final class Maze {
         setPassage(coordinate.row(), coordinate.col());
     }
 
+
     /**
      * <p>Находит соседние клетки (расположенные через одну от заданной), находящиеся внутри лабиринта.
      * Клетки границы не считаются.</p>
+     *
      * @param current координаты клетки, для которой нужно найти соседей
      * @return массив соседних клеток
      */
@@ -87,15 +93,18 @@ public final class Maze {
         return result;
     }
 
+
     /**
      *  <p>Делает проход между двумя соседними клетками. Если клетки находятся не через одну или между ними уже есть
      *  проход, то бросится исключение.</p>
+     *
      * @param i координата одной клетки
      * @param j координата другой клетки, между которыми нужно сделать проход
      */
     public void makePassage(Coordinate i, Coordinate j) {
         Coordinate toMakePassage;
-        String exceptionDistanceMessage = "Distance from " + i + " to " + j + " not " + DISTANCE_BETWEEN_NODES;
+        String exceptionDistanceMessage = BEGINNING_OF_ERROR_MESSAGE + " because distance from " + i + " to " + j
+            + " not " + DISTANCE_BETWEEN_NODES;
         if (i.col() == j.col()) {
             if (Math.abs(i.row() - j.row()) != DISTANCE_BETWEEN_NODES) {
                 throw new IllegalArgumentException(exceptionDistanceMessage);
@@ -107,19 +116,23 @@ public final class Maze {
             }
             toMakePassage = j.shiftCol((i.col() - j.col()) / DISTANCE_BETWEEN_NODES);
         } else {
-            throw new IllegalArgumentException("Can not make passage between " + i + " and " + j);
+            throw new IllegalArgumentException(BEGINNING_OF_ERROR_MESSAGE + " between " + i + " and " + j
+            + " because they are in different columns and in different rows.");
         }
         if (getType(toMakePassage) != Cell.WALL) {
-            throw new IllegalArgumentException(toMakePassage + " is already passage");
+            throw new IllegalArgumentException(BEGINNING_OF_ERROR_MESSAGE + " because " + toMakePassage
+                + " is already passage.");
         }
         setPassage(toMakePassage);
     }
+
 
     /**
      * <p>Если считать, что в сетке, которая создаётся при инициализации лабиринта (в {@link Maze}), пустые клетки это
      * вершины графа, и их можно соединять рёбрами между собой, создавая проходы от одной клетке к другой, то этот
      * метод позволяет получить список всех возможных рёбер в сетке. Ребро задаётся как пара координат &ndash; концов
      * ребра.</p>
+     *
      * @return массив рёбер
      */
     public ArrayList<Pair<Coordinate, Coordinate>> getEdges() {
@@ -141,6 +154,7 @@ public final class Maze {
     /**
      * <p>Ищет клетки смежные с заданной клеткой, которые не является стеной. То есть такие клетки, в которые можно
      * передвинуться из текущей клетки.</p>
+     *
      * @param current координаты заданной клетки
      * @return массив смежных свободных клеток
      */

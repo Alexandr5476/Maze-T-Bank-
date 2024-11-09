@@ -1,18 +1,20 @@
-package backend.academy;
+package backend.academy.generator;
 
+import backend.academy.maze.Coordinate;
+import backend.academy.maze.Maze;
 import java.util.ArrayList;
-import lombok.experimental.UtilityClass;
-import static backend.academy.Values.RANDOM;
+import java.util.Collections;
 
-@UtilityClass
-public final class KruskalGenerator {
+
+public final class KruskalGenerator implements Generator {
     /**
      * <p>Генерирует лабиринт, используя алгоритм Краскала.</p>
+     *
      * @param height высота пользовательская (то есть без учёта крайних стенок и чётности)
      * @param width ширина пользовательская (то есть без учёта крайних стенок и чётности)
      * @return готовый лабиринт
      */
-    public static Maze generate(int height, int width) {
+    public Maze generate(int height, int width) {
         Maze maze = new Maze(height, width);
 
         var edges = maze.getEdges(); // Получение всех возможных рёбер
@@ -22,16 +24,8 @@ public final class KruskalGenerator {
         for (int i = 0; i < edges.size(); i++) {
             index.add(i);
         }
-
         // Перемешивание индексов в случайном порядке
-        for (int i = 0; i < edges.size(); i++) {
-            int j = RANDOM.nextInt(edges.size());
-            if (j != i) {
-                int tmp = index.get(i);
-                index.set(i, index.get(j));
-                index.set(j, tmp);
-            }
-        }
+        Collections.shuffle(index);
 
         DisjointSet dsu = new DisjointSet(); // Для слияния деревьев
 
